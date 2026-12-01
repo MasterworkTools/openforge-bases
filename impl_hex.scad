@@ -14,7 +14,8 @@ module equilateral_triangle(side, height) {
  * Connector Positive
  */
 module connector_positive_hex(side,square_basis,edge_width) {
-    module _connector_positive() {
+    // Sit 1um inside the side face: flush on the rotated sides, float error leaves non-manifold slivers on 2026 Manifold.
+    module _connector_positive() translate([0,0.001,0]) {
         for ( i = [0 : side-1] ) {
             translate([square_basis*(i+1)-square_basis/2,0,0]) rotate([0,0,90]) center_connector_positive(side);
         }

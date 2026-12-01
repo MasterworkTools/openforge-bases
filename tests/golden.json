@@ -195,9 +195,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-portal.scad": {
@@ -466,7 +466,7 @@
    6.35,
    6.0
   ],
-  "manifold": true,
+  "manifold": false,
   "warnings": []
  },
  "bases-wall-primary.scad[TEXTURE=Cut-Stone]": {
@@ -479,7 +479,7 @@
    6.35,
    6.0
   ],
-  "manifold": true,
+  "manifold": false,
   "warnings": []
  },
  "bases-wall-primary.scad[TEXTURE=Dungeon Stone]": {

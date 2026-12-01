@@ -44,6 +44,20 @@ def missing_blank_problems():
            [f"missing_blanks lists {f}, which exists" for f in sorted(listed - absent)]
 
 
+def dragonlock_snap_problems():
+    """Snap is openlock-only: connectors.scad must refuse LOCK=dragonlock with snap_magnetic, and only that pair."""
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for magnets, refused in [("snap_magnetic", True), ("magnetic", False)]:
+            echo = Path(tmp) / f"{magnets}.echo"  # .echo evaluates asserts without rendering geometry
+            subprocess.run([OPENSCAD, "-o", str(echo), "-D", 'LOCK="dragonlock"', "-D", f'MAGNETS="{magnets}"',
+                            "bases-square.scad"], cwd=ROOT, capture_output=True, timeout=600)
+            text = echo.read_text() if echo.exists() else ""
+            if ("not supported with dragonlock" in text) != refused:
+                out.append(f"LOCK=dragonlock MAGNETS={magnets}: expected {'the' if refused else 'no'} dragonlock+snap assert")
+    return out
+
+
 def stl_metrics(path):
     vol, lo, hi = 0.0, [float("inf")] * 3, [float("-inf")] * 3
     tri = []
@@ -106,7 +120,7 @@ def main():
         results = dict(zip(names, pool.map(render, names)))
 
     failed = 0
-    for problem in missing_blank_problems():
+    for problem in missing_blank_problems() + dragonlock_snap_problems():
         failed += 1
         print(f"FAIL {problem}")
     for name, got in results.items():

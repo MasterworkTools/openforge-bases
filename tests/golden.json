@@ -466,11 +466,11 @@
    6.35,
    6.0
   ],
-  "manifold": false,
+  "manifold": true,
   "warnings": []
  },
  "bases-wall-primary.scad[TEXTURE=Cut-Stone]": {
-  "volume": 2798.3,
+  "volume": 2798.2,
   "bbox": [
    -25.4,
    -6.35,
@@ -479,11 +479,11 @@
    6.35,
    6.0
   ],
-  "manifold": false,
+  "manifold": true,
   "warnings": []
  },
  "bases-wall-primary.scad[TEXTURE=Dungeon Stone]": {
-  "volume": 2677.9,
+  "volume": 2677.3,
   "bbox": [
    -25.4,
    -6.35,

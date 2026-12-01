@@ -330,4 +330,4 @@ module connector_negative_strip(x, square_basis, edge_width, left=true, right=tr
     }
 }
 
-assert(!(LOCK == "dragonlock" && MAGNETS == "snap_magnetic"), "snap_magnetic is not supported with dragonlock; pick openlock or another MAGNETS option.");
+assert(is_undef(LOCK) || is_undef(MAGNETS) || !(LOCK == "dragonlock" && MAGNETS == "snap_magnetic"), "snap_magnetic is not supported with dragonlock; pick openlock or another MAGNETS option.");

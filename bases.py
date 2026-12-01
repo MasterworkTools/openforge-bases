@@ -238,6 +238,12 @@ def run_openscad(filename, scad, x, y, magnet_priority, connector_setting=None, 
     if 'center' in kwargs:
         args.append("-D")
         args.append('CENTER="%s"' % kwargs['center'])
+    if 'electronics' in kwargs:
+        args.append("-D")
+        args.append('ELECTRONICS="%s"' % kwargs['electronics'])
+    if 'half' in kwargs:
+        args.append("-D")
+        args.append('HALF="%s"' % kwargs['half'])
 
     args.append(scad)
     print(filename)
@@ -330,6 +336,15 @@ def wall_lock_connections():
         ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {}),
     ]
 
+def snap_connections():
+    # openlock-only snap twins. Topless is LOCK=openlock + TOPLESS=true: that is what the shipped flex and snap files match.
+    return [
+        # dirname, active, connectors, connector_setting, magnet_setting, options, kv
+        ("magnetic+snap", True, ["magnetic"], None, "snap_magnetic", {"magnetic": "snap"}, {}),
+        ("openlock,magnetic+snap", True, ["openlock", "magnetic"], "openlock", "snap_magnetic", {"magnetic": "snap"}, {"topless": "false"}),
+        ("openlock+topless,magnetic+snap", True, ["openlock", "magnetic"], "openlock", "snap_magnetic", {"openlock": "topless", "magnetic": "snap"}, {"topless": "true"}),
+    ]
+
 def riser_connections():
     return [
         # dirname, active, connector, title, kv
@@ -413,6 +428,8 @@ def generate(coords, connections, shape, fxn, scad, flip=False, **kwargs):
                 size += "+notch"
             if 'wall_locks' in kwargs:
                 shapename += ",wall_locks"
+            if kwargs.get('electronics') == "true":
+                shapename = "electronics+" + shapename
             print("%s/plain#base+%s.%s.%s" % (dirname, shapename, size, set_options(connectors, options)))
             if active:
                 path = make_folder("plain", shape, dirname)
@@ -581,6 +598,24 @@ def generate_square_s2w_corner():
 def generate_square_s2w_internal_corner():
     generate([(2,2)], connections(), "square+s2w+internal_corner", run_openscad, "bases-square-internal_corner.scad")
 
+def generate_hallway_snap():
+    generate([(2,2)], snap_connections(), "hallway", run_openscad, "bases-hallway.scad", electronics="false")
+    generate([(2,2)], snap_connections(), "hallway", run_openscad, "bases-hallway.scad", electronics="true")
+
+def generate_phone_portal_snap():
+    # Portal names put magnets first, and the halves keep the whole portal's 8x2 size but render at x=4.
+    for dirname, active, connectors, connector_setting, magnet_setting, options, kv in snap_connections():
+        path = make_folder("plain", "phone_portal", dirname)
+        for half, x in (("none", 8), ("left", 4), ("right", 4)):
+            shapename = "phone_portal" if half == "none" else "phone_portal+" + half
+            filename = "%s/plain#base+%s.8x2.%s.stl" % (path, shapename, set_options(connectors[::-1], options))
+            run_openscad(filename, "bases-portal.scad", x, 2, "magnets", connector_setting, magnet_setting, half=half, **kv)
+
+def generate_curved_radial_snap():
+    # Only the 4r90 twin is missing; the flex 4r90 file is the (4,2,90,3,3) row, which overwrites (4,0,90,0,3) in generate_curved_radial.
+    topless = [c for c in snap_connections() if c[0] == "openlock+topless,magnetic+snap"]
+    curved_radial_generate([(4,2,90,3,3,False,True)], topless, "curved+radial", run_openscad_curved_radial, "bases-curved-radial.scad")
+
 def generate_angled():
     generate(coords(True), connections(), "angled", run_openscad, "bases-diagonal.scad")
 
@@ -614,6 +649,9 @@ def generate_bases(options, args):
     #_runme(["curved", "curved.inverted"], generate_curved_inverted)
     #_runme(["risers", "risers.square"], generate_square_risers)
     #_runme(["risers", "risers.curved"], generate_curved_risers)
+    #_runme(["snap_twins", "hallway"], generate_hallway_snap)
+    #_runme(["snap_twins", "phone_portal"], generate_phone_portal_snap)
+    #_runme(["snap_twins", "curved.radial"], generate_curved_radial_snap)
 
 def option_parser(usage):
 	parser = OptionParser(usage=usage)
@@ -635,7 +673,10 @@ def validate_args(args):
         "curved.inverted",
         "risers"
         "risers.square",
-        "risers.curved"
+        "risers.curved",
+        "snap_twins",
+        "hallway",
+        "phone_portal",
     ]
     for arg in args:
         if arg not in shapes:

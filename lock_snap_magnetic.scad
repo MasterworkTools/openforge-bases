@@ -63,9 +63,17 @@ module snap_magnetic_negative(magnet_hole=6, magnet_height=2.6, height=6) {
             // the magnet, so the magnet stays captive. Taller bases don't
             // reach the chamber and keep a solid ceiling.
             top_layer = .2;
-            translate([0,0,height-top_layer]) linear_extrude(top_layer+.1) projection() intersection() {
-                snap_magnetic_chamber(magnet_hole);
-                translate([-1,-magnet_hole,height-top_layer]) cube([magnet_hole+2,magnet_hole*2,top_layer]);
+            top_z = height - top_layer;
+            if (top_z < magnet_hole) {
+                // Half-width of the chamber (sphere and cylinder share radius and axis height) at top_z.
+                w = sqrt(pow(magnet_hole/2, 2) - pow(top_z - magnet_hole/2, 2));
+                translate([0,0,top_z]) linear_extrude(top_layer+.1) {
+                    translate([0,-w]) square([magnet_hole/2, 2*w]);
+                    // Half a facet out of phase with the sphere: a footprint sliced from the sphere puts
+                    // every prism edge on a sphere edge, which the 2025+ CGAL/Manifold backends turn into
+                    // slivers and non-manifold edges.
+                    translate([magnet_hole/2,0]) rotate(180/$fn) circle(r=w);
+                }
             }
 
 

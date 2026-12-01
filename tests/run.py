@@ -8,7 +8,7 @@ STL bytes, so a different triangulation of the same shape still passes.
   python3 tests/run.py --update   # accept current output as the new golden
   python3 tests/run.py bases-hex  # only cases whose name contains this
 """
-import json, os, re, subprocess, sys, tempfile
+import collections, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -62,6 +62,9 @@ def dragonlock_snap_problems():
 def stl_metrics(path):
     vol, lo, hi = 0.0, [float("inf")] * 3, [float("-inf")] * 3
     tri = []
+    # 2026 Manifold never prints the 2-manifold warning, so count edges not shared by exactly 2 facets.
+    # Exact coords and 8 dp: 5 dp welds distinct vertices and reports false positives.
+    edges = {nd: collections.Counter() for nd in (None, 8)}
     for line in open(path):
         line = line.split()
         if line and line[0] == "vertex":
@@ -71,8 +74,13 @@ def stl_metrics(path):
             if len(tri) == 3:
                 (ax, ay, az), (bx, by, bz), (cx, cy, cz) = tri
                 vol += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6
+                for nd, e in edges.items():
+                    r = [tuple(v) if nd is None else tuple(round(x, nd) for x in v) for v in tri]
+                    for i in range(3):
+                        e[tuple(sorted((r[i], r[(i + 1) % 3])))] += 1
                 tri = []
-    return round(abs(vol), 1), [round(x, 2) for x in lo + hi] if vol else []
+    bad = max(sum(1 for c in e.values() if c != 2) for e in edges.values())
+    return round(abs(vol), 1), [round(x, 2) for x in lo + hi] if vol else [], bad
 
 
 def render(name):
@@ -86,11 +94,11 @@ def render(name):
         log = r.stdout + r.stderr
         if r.returncode or not stl.exists():
             return {"error": log.strip().splitlines()[-5:]}
-        volume, bbox = stl_metrics(stl)
+        volume, bbox, bad_edges = stl_metrics(stl)
     return {
         "volume": volume,
         "bbox": bbox,
-        "manifold": "2-manifold" not in log,
+        "manifold": "2-manifold" not in log and bad_edges == 0,
         "warnings": sorted({l.strip() for l in log.splitlines() if "WARNING" in l and "manifold" not in l}),
     }
 

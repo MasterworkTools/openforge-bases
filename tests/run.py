@@ -53,8 +53,9 @@ def dragonlock_snap_problems():
             subprocess.run([OPENSCAD, "-o", str(echo), "-D", 'LOCK="dragonlock"', "-D", f'MAGNETS="{magnets}"',
                             "bases-square.scad"], cwd=ROOT, capture_output=True, timeout=600)
             text = echo.read_text() if echo.exists() else ""
-            if ("not supported with dragonlock" in text) != refused:
-                out.append(f"LOCK=dragonlock MAGNETS={magnets}: expected {'the' if refused else 'no'} dragonlock+snap assert")
+            ok = "not supported with dragonlock" in text if refused else echo.exists() and "ERROR" not in text
+            if not ok:
+                out.append(f"LOCK=dragonlock MAGNETS={magnets}: expected {'the dragonlock+snap assert' if refused else 'a clean evaluation'}")
     return out
 
 

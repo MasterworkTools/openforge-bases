@@ -330,5 +330,4 @@ module connector_negative_strip(x, square_basis, edge_width, left=true, right=tr
     }
 }
 
-// Snap magnets are openlock-only (2026-12-01): refuse rather than export a dragonlock+snap base.
 assert(!(LOCK == "dragonlock" && MAGNETS == "snap_magnetic"), "snap_magnetic is not supported with dragonlock; pick openlock or another MAGNETS option.");

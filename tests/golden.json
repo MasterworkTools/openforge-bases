@@ -11,8 +11,8 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-curved-radial.scad": {
@@ -27,8 +27,8 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-curved-radial.scad[MAGNETS=snap_magnetic]": {
@@ -59,9 +59,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-curved.scad[MAGNETS=snap_magnetic]": {
@@ -93,9 +93,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309",
-   "WARNING: argument height supplied more than once in file impl_diagonal.scad, line 79"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75",
+   "WARNING: argument \"height\" overrides positional argument in file impl_diagonal.scad, line 79"
   ]
  },
  "bases-diagonal.scad[MAGNETS=snap_magnetic]": {
@@ -127,9 +127,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-hallway.scad[MAGNETS=snap_magnetic]": {
@@ -159,11 +159,11 @@
    56.69,
    6.01
   ],
-  "manifold": false,
+  "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-hex-corner.scad[MAGNETS=snap_magnetic]": {
@@ -212,9 +212,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-portal.scad[MAGNETS=snap_magnetic]": {
@@ -246,9 +246,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-square-corner.scad[MAGNETS=snap_magnetic]": {
@@ -278,11 +278,11 @@
    50.8,
    6.01
   ],
-  "manifold": false,
+  "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-square-internal_corner.scad[MAGNETS=snap_magnetic]": {
@@ -314,9 +314,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-square-wall.scad[MAGNETS=snap_magnetic]": {
@@ -348,9 +348,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-square.scad[MAGNETS=magnetic]": {
@@ -365,9 +365,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-square.scad[MAGNETS=none]": {
@@ -382,9 +382,9 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 27",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "bases-square.scad[MAGNETS=snap_magnetic]": {
@@ -624,8 +624,8 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "risers_square.scad": {
@@ -640,8 +640,8 @@
   ],
   "manifold": true,
   "warnings": [
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 147",
-   "WARNING: Ignoring unknown variable 'DUAL' in file connectors.scad, line 309"
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
  "risers_walls.scad": {

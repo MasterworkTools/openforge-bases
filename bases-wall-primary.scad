@@ -48,6 +48,9 @@ module textured_wall(x,square_basis,edge_width) {
         plain_wall(x, square_basis, edge_width);
     } else {
         fn = str(texture_file, ".blank.", size_file, ".stl");
+        // import() of a missing file only warns and renders a bare base, so stop here instead.
+        assert(len([for (m = missing_blanks) if (m == fn) m]) == 0,
+               str(TEXTURE, " has no ", SIZE, " blank (", fn, "); pick another size."));
         import(fn, convexity=5);
     }
 }
@@ -114,6 +117,18 @@ texture_files = [
     ["Nova Trail", "nova_trail"],
 ];
 texture_file = texture_files[keyLookup(texture_files, [TEXTURE])][1];
+
+// Texture/size combos the dropdowns offer but no *.blank.*.stl exists for (tests/run.py checks this list).
+missing_blanks = [
+    "facade.ground_level.blank.Q.stl",
+    "facade.ground_level.door.blank.IA.stl",
+    "facade.ground_level.door.blank.D.stl",
+    "facade.ground_level.door.blank.Q.stl",
+    "facade.upper_level.blank.Q.stl",
+    "facade.upper_level.chimney.blank.IA.stl",
+    "facade.upper_level.chimney.blank.BA.stl",
+    "facade.upper_level.chimney.blank.Q.stl",
+];
 
 size_data = [
     ["2x (A)", 2, "A"],

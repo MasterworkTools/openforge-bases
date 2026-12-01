@@ -32,6 +32,18 @@ for p in sorted(ROOT.glob("bases-*.scad")):
 CASES.update({f"unit/{p.name}": (f"tests/unit/{p.name}", {}) for p in sorted((ROOT / "tests" / "unit").glob("*.scad"))})
 
 
+def missing_blank_problems():
+    """bases-wall-primary.scad's missing_blanks must list exactly the dropdown combos with no blank file."""
+    src = (ROOT / "bases-wall-primary.scad").read_text()
+    files = dict(re.findall(r'\["([^"]+)", "([^"]+)"\]', re.search(r"texture_files = \[(.*?)\];", src, re.S).group(1)))
+    sizes = re.findall(r'\["[^"]+", [\d.]+, "(\w+)"\]', src)
+    listed = set(re.findall(r'"([^"]+\.stl)"', re.search(r"missing_blanks = \[(.*?)\];", src, re.S).group(1)))
+    absent = {f"{files[t]}.blank.{z}.stl" for t in textures.split(", ") if t != "Plain" for z in sizes
+              if not (ROOT / f"{files[t]}.blank.{z}.stl").exists()}
+    return [f"missing_blanks lacks {f}" for f in sorted(absent - listed)] + \
+           [f"missing_blanks lists {f}, which exists" for f in sorted(listed - absent)]
+
+
 def stl_metrics(path):
     vol, lo, hi = 0.0, [float("inf")] * 3, [float("-inf")] * 3
     tri = []
@@ -94,6 +106,9 @@ def main():
         results = dict(zip(names, pool.map(render, names)))
 
     failed = 0
+    for problem in missing_blank_problems():
+        failed += 1
+        print(f"FAIL {problem}")
     for name, got in results.items():
         problems = diff(golden.get(name), got)
         if update and "error" not in got:

@@ -18,7 +18,7 @@ def _connector_setting(args, connector_setting):
         args.append("-D")
         args.append('LOCK="none"')
 
-def _magnet_setting(args, magnet_setting, magnet_priority):
+def _magnet_setting(args, magnet_setting, magnet_priority, lock_priority="lock"):
     if magnet_setting:
         args.append("-D")
         args.append('MAGNETS="%s"' % magnet_setting)
@@ -32,7 +32,7 @@ def _magnet_setting(args, magnet_setting, magnet_priority):
         args.append("-D")
         args.append("MAGNET_HOLE=0")
         args.append("-D")
-        args.append('PRIORITY="lock"')
+        args.append('PRIORITY="%s"' % lock_priority)
 
 def run_openscad_risers(filename, scad, x, y, z, lock, **kwargs):
     args = []
@@ -212,7 +212,9 @@ def run_openscad(filename, scad, x, y, magnet_priority, connector_setting=None, 
     args.append('SQUARE_BASIS="inch"')
 
     _connector_setting(args, connector_setting)
-    _magnet_setting(args, magnet_setting, magnet_priority)
+    # Shipped lock-only files with no 1-wide side use PRIORITY="magnets" (bead m69).
+    lock_priority = kwargs.get('lock_priority', "lock") if x > 1 and y > 1 else "lock"
+    _magnet_setting(args, magnet_setting, magnet_priority, lock_priority)
 
     if 'supports' in kwargs:
         args.append("-D")
@@ -294,19 +296,20 @@ def corner_coords(ones=True):
         return [(1,1), (2,2), (3,3), (4,4)]
     return [(2,2), (3,3), (4,4)]
 
-def connections():
+def connections(magnet_supports="true"):
+    # magnet_supports: shipped hex corner and internal corner openlock,magnetic+flex use SUPPORTS=false, the rest true (bead m69).
     return [
         # dirname, active, connectors, connector_setting, magnet_setting, options, kv 
         ("magnetic+flex", True, ["magnetic"], None, "flex_magnetic", {"magnetic": "flex"}, {}),
         ("openlock", True, ["openlock"], "openlock", None, None, {"topless": "false"}),
         ("openlock+unsupported", True, ["openlock"], "openlock", None, {"openlock": "unsupported"}, {"supports": "false", "topless": "false"}),
         #("openlock+topless", True, ["openlock"], "openlock", None, {"openlock": "topless"}, {"topless": "true"}),
-        ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"topless": "false"}),
+        ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": magnet_supports, "topless": "false"}),
         ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
-        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock_topless", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
+        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
         #("infinitylock", True, ["infinitylock"], "infinitylock", None, None, {}),
         #("infinitylock,magnetic+flex", True, ["infinitylock", "magnetic"], "infinitylock", "flex_magnetic", {"magnetic": "flex"}, {}),
-        ("dragonlock", True, ["dragonlock"], "dragonlock", None, None, {}),
+        ("dragonlock", True, ["dragonlock"], "dragonlock", None, None, {"lock_priority": "magnets"}),
         ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {}),
     ]
 
@@ -332,7 +335,7 @@ def wall_lock_connections():
         # dirname, active, connectors, connector_setting, magnet_setting, options, kv 
         ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"topless": "false"}),
         ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
-        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock_topless", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
+        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
         #("infinitylock,magnetic+flex", True, ["infinitylock", "magnetic"], "infinitylock", "flex_magnetic", {"magnetic": "flex"}, {}),
         ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {}),
     ]
@@ -427,7 +430,7 @@ def generate(coords, connections, shape, fxn, scad, flip=False, **kwargs):
                 size += "+%s" % kwargs['large']
             if 'notch' in kwargs:
                 size += "+notch"
-            if 'wall_locks' in kwargs:
+            if kwargs.get('wall_locks') == "true":
                 shapename += ",wall_locks"
             if kwargs.get('electronics') == "true":
                 shapename = "electronics+" + shapename
@@ -590,14 +593,15 @@ def generate_squares():
 
 def generate_square_s2w_wall():
     generate(minimal_coords(ones=False), wall_lock_connections(), "square+s2w+wall", run_openscad, "bases-square-wall.scad", wall_locks="true")
-    generate(minimal_coords(ones=False), connections(), "square+s2w+wall", run_openscad, "bases-square-wall.scad")
+    # bases-square-wall.scad defaults WALL_LOCKS to true; the shipped plain s2w walls are false (bead m69).
+    generate(minimal_coords(ones=False), connections(), "square+s2w+wall", run_openscad, "bases-square-wall.scad", wall_locks="false")
 
 def generate_square_s2w_corner():
     generate(minimal_coords(ones=False), wall_lock_connections(), "square+s2w+corner", run_openscad, "bases-square-corner.scad", wall_locks="true")
     generate(minimal_coords(ones=False), connections(), "square+s2w+corner", run_openscad, "bases-square-corner.scad")
 
 def generate_square_s2w_internal_corner():
-    generate([(2,2)], connections(), "square+s2w+internal_corner", run_openscad, "bases-square-internal_corner.scad")
+    generate([(2,2)], connections(magnet_supports="false"), "square+s2w+internal_corner", run_openscad, "bases-square-internal_corner.scad")
 
 def generate_hallway_snap():
     generate([(2,2)], snap_connections(), "hallway", run_openscad, "bases-hallway.scad", electronics="false")
@@ -622,7 +626,7 @@ def generate_angled():
 
 def generate_hexes():
     #hex_generate(hex_coords(), connections(), "hex", run_openscad_hex, "bases-hex.scad")
-    hex_corner_generate(hex_corner_coords(), connections(), "hex+corner", run_openscad_hex_corner, "bases-hex-corner.scad")
+    hex_corner_generate(hex_corner_coords(), connections(magnet_supports="false"), "hex+corner", run_openscad_hex_corner, "bases-hex-corner.scad")
 
 def generate_square_risers():
     riser_generate(riser_coords(), riser_connections(), "square", run_openscad_risers, "risers_square.scad")

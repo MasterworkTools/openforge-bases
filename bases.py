@@ -315,11 +315,11 @@ def connections(magnet_supports="true"):
         #("openlock+topless", True, ["openlock"], "openlock", None, {"openlock": "topless"}, {"topless": "true"}),
         ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": magnet_supports, "topless": "false"}),
         ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
-        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
+        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"supports": "false", "topless": "true"}),
         #("infinitylock", True, ["infinitylock"], "infinitylock", None, None, {}),
         #("infinitylock,magnetic+flex", True, ["infinitylock", "magnetic"], "infinitylock", "flex_magnetic", {"magnetic": "flex"}, {}),
-        ("dragonlock", True, ["dragonlock"], "dragonlock", None, None, {"lock_priority": "magnets"}),
-        ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {}),
+        ("dragonlock", True, ["dragonlock"], "dragonlock", None, None, {"lock_priority": "magnets", "supports": "false", "topless": "true"}),
+        ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": "false", "topless": "true"}),
     ]
 
 def curved_connections(magnet_supports="false"):
@@ -333,11 +333,11 @@ def curved_connections(magnet_supports="false"):
         #("openlock+topless", True, ["openlock"], "openlock", None, {"openlock": "topless"}, {"topless": "true"}),
         ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": magnet_supports, "topless": "false"}),
         ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
-        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
+        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"supports": "false", "topless": "true"}),
         #("infinitylock", True, ["infinitylock"], "infinitylock", None, None, {}),
         #("infinitylock,magnetic+flex", True, ["infinitylock", "magnetic"], "infinitylock", "flex_magnetic", {"magnetic": "flex"}, {}),
-        ("dragonlock", True, ["dragonlock"], "dragonlock", None, None, {}),
-        ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {}),
+        ("dragonlock", True, ["dragonlock"], "dragonlock", None, None, {"supports": "false", "topless": "true"}),
+        ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": "false", "topless": "true"}),
     ]
 
 def wall_lock_connections():
@@ -345,9 +345,9 @@ def wall_lock_connections():
         # dirname, active, connectors, connector_setting, magnet_setting, options, kv 
         ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"topless": "false"}),
         ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
-        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
+        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"supports": "false", "topless": "true"}),
         #("infinitylock,magnetic+flex", True, ["infinitylock", "magnetic"], "infinitylock", "flex_magnetic", {"magnetic": "flex"}, {}),
-        ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {}),
+        ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": "false", "topless": "true"}),
     ]
 
 def snap_connections():
@@ -378,7 +378,7 @@ def riser_names(z):
         return "high"
     assert False, "z can only be 1-4"
 
-def riser_generate(coords, connections, shape, fxn, scad, **kwargs):
+def riser_generate(coords, connections, shape, fxn, scad, **call_kwargs):
     def _run(fn, **kwargs):
         kwargs['x'] = x
         kwargs['y'] = y
@@ -391,7 +391,7 @@ def riser_generate(coords, connections, shape, fxn, scad, **kwargs):
 
     for connection in connections:
         dirname, active, connector, title, kv = connection
-        kwargs.update(kv)
+        kwargs = {**call_kwargs, **kv}  # fresh per row, so one row's kv never reaches the next
         for x, y, z in coords:
             shapename = shape
             size = "%sx%s" % (x,y)
@@ -417,7 +417,7 @@ def set_options(connectors, options):
         parts.append("".join(c))
     return ",".join(parts)
 
-def generate(coords, connections, shape, fxn, scad, flip=False, **kwargs):
+def generate(coords, connections, shape, fxn, scad, flip=False, **call_kwargs):
     def _run(fn, connectors, magnet_priority, **kwargs):
         kwargs['x'] = x
         kwargs['y'] = y
@@ -432,7 +432,7 @@ def generate(coords, connections, shape, fxn, scad, flip=False, **kwargs):
 
     for connection in connections:
         dirname, active, connectors, connector_setting, magnet_setting, options, kv = connection
-        kwargs.update(kv)
+        kwargs = {**call_kwargs, **kv}
         for x, y in coords:
             shapename = shape
             size = "%sx%s" % (x,y)
@@ -457,7 +457,7 @@ def generate(coords, connections, shape, fxn, scad, flip=False, **kwargs):
                 else:
                     _run(fn, connectors, "magnets", **kwargs)
 
-def curved_radial_generate(coords, connections, shape, fxn, scad, **kwargs):
+def curved_radial_generate(coords, connections, shape, fxn, scad, **call_kwargs):
     def _run(fn, connectors, magnet_priority, **kwargs):
         kwargs['x'] = x
         kwargs['cut'] = cut
@@ -476,7 +476,7 @@ def curved_radial_generate(coords, connections, shape, fxn, scad, **kwargs):
 
     for connection in connections:
         dirname, active, connectors, connector_setting, magnet_setting, options, kv = connection
-        kwargs.update(kv)
+        kwargs = {**call_kwargs, **kv}
         for x, cut, angle, id, od, id_magnets, od_magnets in coords:
             shapename = shape
             size = "%sr%s°" % (x,angle)
@@ -490,7 +490,7 @@ def magnet_only_priority(connectors):
     # Shipped magnet-only hex corner and curved inverted files use PRIORITY="magnets" (match-shipped audit G5).
     return "magnets" if connectors == ["magnetic"] else "lock"
 
-def curved_inverted_generate(coords, connections, shape, fxn, scad, large=False, **kwargs):
+def curved_inverted_generate(coords, connections, shape, fxn, scad, large=False, **call_kwargs):
     def _run(fn, connectors, magnet_priority, **kwargs):
         kwargs['x'] = x
         kwargs['cut'] = cut
@@ -505,7 +505,7 @@ def curved_inverted_generate(coords, connections, shape, fxn, scad, large=False,
 
     for connection in connections:
         dirname, active, connectors, connector_setting, magnet_setting, options, kv = connection
-        kwargs.update(kv)
+        kwargs = {**call_kwargs, **kv}
         for x, cut, id, in coords:
             shapename = shape
             size = "%sx%s+%sr" % (x,x,cut)
@@ -521,7 +521,7 @@ def curved_inverted_generate(coords, connections, shape, fxn, scad, large=False,
                     fn = "plain#base+%s.%s" % (shapename, size)
                     _run(fn, connectors, magnet_only_priority(connectors), **kwargs)
 
-def hex_generate(sizes, connections, shape, fxn, scad, **kwargs):
+def hex_generate(sizes, connections, shape, fxn, scad, **call_kwargs):
     def _run(fn, connectors, magnet_priority, **kwargs):
         kwargs['size'] = size
         kwargs['connector_setting'] = connector_setting
@@ -534,7 +534,7 @@ def hex_generate(sizes, connections, shape, fxn, scad, **kwargs):
     
     for connection in connections:
         dirname, active, connectors, connector_setting, magnet_setting, options, kv = connection
-        kwargs.update(kv)
+        kwargs = {**call_kwargs, **kv}
         for size in sizes:
             if shape == 'hex':
                 shapename = "60°"
@@ -549,7 +549,7 @@ def hex_generate(sizes, connections, shape, fxn, scad, **kwargs):
                 else:
                     _run(fn, connectors, "magnets", **kwargs)
 
-def hex_corner_generate(angles, connections, shape, fxn, scad, **kwargs):
+def hex_corner_generate(angles, connections, shape, fxn, scad, **call_kwargs):
     def _run(fn, connectors, magnet_priority, **kwargs):
         kwargs['angle'] = angle
         kwargs['connector_setting'] = connector_setting
@@ -562,7 +562,7 @@ def hex_corner_generate(angles, connections, shape, fxn, scad, **kwargs):
     
     for connection in connections:
         dirname, active, connectors, connector_setting, magnet_setting, options, kv = connection
-        kwargs.update(kv)
+        kwargs = {**call_kwargs, **kv}
         for angle in angles:
             if shape == 'hex_corner':
                 shapename = "hex+corner"

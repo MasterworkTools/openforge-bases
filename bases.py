@@ -298,7 +298,7 @@ def connections():
     return [
         # dirname, active, connectors, connector_setting, magnet_setting, options, kv 
         ("magnetic+flex", True, ["magnetic"], None, "flex_magnetic", {"magnetic": "flex"}, {}),
-        ("openlock", True, ["openlock"], "triplex", None, None, {"topless": "false"}),
+        ("openlock", True, ["openlock"], "openlock", None, None, {"topless": "false"}),
         ("openlock+unsupported", True, ["openlock"], "openlock", None, {"openlock": "unsupported"}, {"supports": "false", "topless": "false"}),
         #("openlock+topless", True, ["openlock"], "openlock", None, {"openlock": "topless"}, {"topless": "true"}),
         ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"topless": "false"}),

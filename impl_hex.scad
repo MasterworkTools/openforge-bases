@@ -48,7 +48,9 @@ module connector_negative_hex(side,square_basis,edge_width) {
         if (MAGNETS == "flex_magnetic") {
            flex_magnetic_hex(square_basis, MAGNET_HOLE);
         } else if (MAGNETS == "snap_magnetic") {
-           snap_magnetic_hex(square_basis, MAGNET_HOLE, MAGNET_HEIGHT);
+           // At size 1 every position is an edge midpoint shared by two corners, so each edge gets a plain snap.
+           if (side == 1) translate([square_basis/2,0,0]) rotate([0,0,90]) snap_magnetic_negative(MAGNET_HOLE, MAGNET_HEIGHT);
+           else snap_magnetic_hex(square_basis, MAGNET_HOLE, MAGNET_HEIGHT);
         }
 
     }

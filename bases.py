@@ -311,6 +311,7 @@ def connections():
     ]
 
 def curved_connections():
+    # Topless is LOCK=openlock + TOPLESS=true: that is what the shipped curved topless files match (bead 0h3).
     return [
         # dirname, active, connectors, connector_setting, magnet_setting, options, kv 
         ("magnetic+flex", True, ["magnetic"], None, "flex_magnetic", {"magnetic": "flex"}, {}),
@@ -319,7 +320,7 @@ def curved_connections():
         #("openlock+topless", True, ["openlock"], "openlock", None, {"openlock": "topless"}, {"topless": "true"}),
         ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"topless": "false"}),
         ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
-        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock_topless", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
+        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
         #("infinitylock", True, ["infinitylock"], "infinitylock", None, None, {}),
         #("infinitylock,magnetic+flex", True, ["infinitylock", "magnetic"], "infinitylock", "flex_magnetic", {"magnetic": "flex"}, {}),
         ("dragonlock", True, ["dragonlock"], "dragonlock", None, None, {}),

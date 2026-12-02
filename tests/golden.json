@@ -217,6 +217,23 @@
    "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
   ]
  },
+ "bases-hex.scad[MAGNETS=snap_magnetic]": {
+  "volume": 6649.1,
+  "bbox": [
+   0.0,
+   0.0,
+   0.0,
+   76.2,
+   65.99,
+   6.01
+  ],
+  "manifold": true,
+  "warnings": [
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 15",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 156",
+   "WARNING: Ignoring unknown variable \"DUAL\" in file connectors.scad, line 75"
+  ]
+ },
  "bases-portal.scad": {
   "volume": 20856.3,
   "bbox": [

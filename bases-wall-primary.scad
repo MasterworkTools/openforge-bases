@@ -62,6 +62,8 @@ module base_wall_primary(x,square_basis) {
     tmp_edge_width = MAGNET_HOLE >= 5.55 ? MAGNET_HOLE + 1 : 6.55;
     electronics = (x <= 2) && ELECTRONICS == "true";
     edge_width = ((PRIORITY == "lock" && (x == 1)) || LOCK == "triplex" || LOCK == "openlock" && MAGNETS == "none" || LOCK == "openlock_topless" && MAGNETS == "none") || electronics ? tmp_edge_width : square_basis/2 ;
+    // Textured blanks' groove bottoms sit on the openlock chamber's back face (y=4.35); 1um off it keeps the mesh manifold (10um and 50um leave slivers).
+    strip_y = -square_basis/4 - (TEXTURE == "Plain" ? 0 : 0.001);
 
     if(x == 1.5) {
         difference() {
@@ -70,27 +72,27 @@ module base_wall_primary(x,square_basis) {
                 if (TEXTURE != "Plain") {
                     // A blank already holds this material; its noisy faces near z=0/6 meet the positives' flat ones and leave non-manifold edges.
                 } else if (MIRROR_BA == "false") {
-                    translate([-x*square_basis/2,-square_basis/4,0]) connector_positive_strip(x,  square_basis, edge_width, right=false);
+                    translate([-x*square_basis/2,strip_y,0]) connector_positive_strip(x,  square_basis, edge_width, right=false);
                 } else {
-                    translate([x*square_basis/2,-square_basis/4,0]) mirror([1,0,0]) connector_positive_strip(x,  square_basis, edge_width, left=false);
+                    translate([x*square_basis/2,strip_y,0]) mirror([1,0,0]) connector_positive_strip(x,  square_basis, edge_width, left=false);
                 }
             }
             if (MIRROR_BA == "false") {
-                translate([-x*square_basis/2,-square_basis/4,0]) connector_negative_strip(x, square_basis, edge_width, right=false);
+                translate([-x*square_basis/2,strip_y,0]) connector_negative_strip(x, square_basis, edge_width, right=false);
             } else {
-                translate([x*square_basis/2,-square_basis/4,0]) mirror([1,0,0]) connector_negative_strip(x, square_basis, edge_width, right=false);
+                translate([x*square_basis/2,strip_y,0]) mirror([1,0,0]) connector_negative_strip(x, square_basis, edge_width, right=false);
             }
             if (LOCK == "none") { //covers the weird edge case of BA magnetic
-                translate([x*square_basis/2,-square_basis/4,0]) mirror([1,0,0]) connector_negative_strip(x, square_basis, edge_width, right=false);
+                translate([x*square_basis/2,strip_y,0]) mirror([1,0,0]) connector_negative_strip(x, square_basis, edge_width, right=false);
             }
         }
     } else {
         difference() {
             union() {
                 textured_wall(x,square_basis,edge_width);
-                if (TEXTURE == "Plain") translate([-x*square_basis/2,-square_basis/4,0]) connector_positive_strip(x, square_basis, edge_width);
+                if (TEXTURE == "Plain") translate([-x*square_basis/2,strip_y,0]) connector_positive_strip(x, square_basis, edge_width);
             }
-            translate([-x*square_basis/2,-square_basis/4,0]) connector_negative_strip(x, square_basis, edge_width);
+            translate([-x*square_basis/2,strip_y,0]) connector_negative_strip(x, square_basis, edge_width);
         }
     }
 }

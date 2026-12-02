@@ -23,7 +23,7 @@ SUPPORTS = "true"; // [true, false]
 
  /* [Magnets] */
 // Use magnets or not.
-MAGNETS = "flex_magnetic"; // [magnetic,flex_magnetic,none]
+MAGNETS = "flex_magnetic"; // [magnetic,flex_magnetic,snap_magnetic,none]
 // Size of hole for magnet.  6 works well for 5mm buckyball style magnets.  0 to eliminate.
 MAGNET_HOLE = 6;
 // Size of the insert slot for magnet. Only applicable to snap_magnetic. Measure your magnets with a caliper.

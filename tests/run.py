@@ -21,6 +21,8 @@ CASES = {p.name: (p.name, {}) for p in sorted(ROOT.glob("bases-*.scad")) + sorte
 for f in ["bases-square.scad", "bases-wall-primary.scad"]:
     for m in ["magnetic", "snap_magnetic", "none"]:
         CASES[f"{f}[MAGNETS={m}]"] = (f, {"MAGNETS": m})
+# Triplex magnet pockets against the hex hollow (bead dkc).
+CASES["bases-hex.scad[LOCK=triplex]"] = ("bases-hex.scad", {"LOCK": "triplex"})
 # Every wall texture in the customizer dropdown, so each texture's A blank is imported.
 textures = re.search(r"^TEXTURE = .*// \[(.*)\]", (ROOT / "bases-wall-primary.scad").read_text(), re.M).group(1)
 for t in textures.split(", "):

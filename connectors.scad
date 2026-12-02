@@ -121,7 +121,7 @@ module center_connector_negative(edge, priority, lock, magnets, magnet_hole, mag
                     openlock_negative(SUPPORTS);
                 } else if (lock == "infinitylock") {
                     infinitylock_negative();
-                } else if (lock == "dragonlock") {
+                } else if (lock == "dragonlock" && (is_undef(DRAGONLOCK_LONG_SIDE_BAYS) || DRAGONLOCK_LONG_SIDE_BAYS == "true")) { // Shipped square and curved,inverted dragonlock (2021) have no center bays on sides longer than one square.
                     dragonlock_negative();
                 } else if (lock == "dragonlocktriplex") {
                     dragonlock_negative();

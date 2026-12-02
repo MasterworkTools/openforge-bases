@@ -516,7 +516,11 @@ def curved_inverted_generate(coords, connections, shape, fxn, scad, large=False,
                     for l in ["a", "b", "c"]:
                         fn = "plain#base+%s,%s.%s" % (shapename, l, size)
                         kwargs['large'] = l
-                        _run(fn, connectors, magnet_only_priority(connectors), **kwargs)
+                        if l == "b" and len(connectors) > 1:
+                            # Shipped b lock+magnet parts are magnet-first with PRIORITY="magnets" (snap b twins; bead adf).
+                            _run(fn, connectors[::-1], "magnets", **kwargs)
+                        else:
+                            _run(fn, connectors, magnet_only_priority(connectors), **kwargs)
                 else:
                     fn = "plain#base+%s.%s" % (shapename, size)
                     _run(fn, connectors, magnet_only_priority(connectors), **kwargs)

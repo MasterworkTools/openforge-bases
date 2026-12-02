@@ -67,7 +67,9 @@ module base_wall_primary(x,square_basis) {
         difference() {
             union() {
                 textured_wall(x,square_basis,edge_width);
-                if (MIRROR_BA == "false") {
+                if (TEXTURE != "Plain") {
+                    // A blank already holds this material; its noisy faces near z=0/6 meet the positives' flat ones and leave non-manifold edges.
+                } else if (MIRROR_BA == "false") {
                     translate([-x*square_basis/2,-square_basis/4,0]) connector_positive_strip(x,  square_basis, edge_width, right=false);
                 } else {
                     translate([x*square_basis/2,-square_basis/4,0]) mirror([1,0,0]) connector_positive_strip(x,  square_basis, edge_width, left=false);
@@ -86,7 +88,7 @@ module base_wall_primary(x,square_basis) {
         difference() {
             union() {
                 textured_wall(x,square_basis,edge_width);
-                translate([-x*square_basis/2,-square_basis/4,0]) connector_positive_strip(x, square_basis, edge_width);
+                if (TEXTURE == "Plain") translate([-x*square_basis/2,-square_basis/4,0]) connector_positive_strip(x, square_basis, edge_width);
             }
             translate([-x*square_basis/2,-square_basis/4,0]) connector_negative_strip(x, square_basis, edge_width);
         }

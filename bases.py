@@ -18,7 +18,7 @@ def _connector_setting(args, connector_setting):
         args.append("-D")
         args.append('LOCK="none"')
 
-def _magnet_setting(args, magnet_setting, magnet_priority, lock_priority="lock"):
+def _magnet_setting(args, magnet_setting, magnet_priority, lock_priority="lock", no_magnet_hole=0):
     if magnet_setting:
         args.append("-D")
         args.append('MAGNETS="%s"' % magnet_setting)
@@ -30,7 +30,7 @@ def _magnet_setting(args, magnet_setting, magnet_priority, lock_priority="lock")
         args.append("-D")
         args.append('MAGNETS="none"')
         args.append("-D")
-        args.append("MAGNET_HOLE=0")
+        args.append("MAGNET_HOLE=%s" % no_magnet_hole)
         args.append("-D")
         args.append('PRIORITY="%s"' % lock_priority)
 
@@ -146,6 +146,9 @@ def run_openscad_curved_inverted(filename, scad, x, cut, id, magnet_priority, co
 
     _connector_setting(args, connector_setting)
     _magnet_setting(args, magnet_setting, magnet_priority)
+    if 'dragonlock_long_side_bays' in kwargs:
+        args.append("-D")
+        args.append('DRAGONLOCK_LONG_SIDE_BAYS="%s"' % kwargs['dragonlock_long_side_bays'])
 
     if 'supports' in kwargs:
         args.append("-D")
@@ -214,7 +217,13 @@ def run_openscad(filename, scad, x, y, magnet_priority, connector_setting=None, 
     _connector_setting(args, connector_setting)
     # Shipped lock-only files with no 1-wide side use PRIORITY="magnets" (bead m69).
     lock_priority = kwargs.get('lock_priority', "lock") if x > 1 and y > 1 else "lock"
-    _magnet_setting(args, magnet_setting, magnet_priority, lock_priority)
+    # Without long-side bays, PRIORITY=lock keeps the 1-long notch-side bays the shipped 3x3+notch has (bead 6ub).
+    if kwargs.get('dragonlock_long_side_bays') == "false":
+        lock_priority = "lock"
+    _magnet_setting(args, magnet_setting, magnet_priority, lock_priority, kwargs.get('no_magnet_hole', 0))
+    if 'dragonlock_long_side_bays' in kwargs:
+        args.append("-D")
+        args.append('DRAGONLOCK_LONG_SIDE_BAYS="%s"' % kwargs['dragonlock_long_side_bays'])
 
     if 'supports' in kwargs:
         args.append("-D")
@@ -313,7 +322,8 @@ def connections(magnet_supports="true"):
         ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {}),
     ]
 
-def curved_connections():
+def curved_connections(magnet_supports="false"):
+    # magnet_supports: shipped curved,inverted openlock,magnetic+flex uses SUPPORTS=true, the other curved shapes false (bead 6ub).
     # Topless is LOCK=openlock + TOPLESS=true: that is what the shipped curved topless files match (bead 0h3).
     return [
         # dirname, active, connectors, connector_setting, magnet_setting, options, kv 
@@ -321,7 +331,7 @@ def curved_connections():
         ("openlock", True, ["openlock"], "openlock", None, None, {"topless": "false"}),
         ("openlock+unsupported", True, ["openlock"], "triplex", None, {"openlock": "unsupported"}, {"supports": "false", "topless": "false"}),
         #("openlock+topless", True, ["openlock"], "openlock", None, {"openlock": "topless"}, {"topless": "true"}),
-        ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"topless": "false"}),
+        ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": magnet_supports, "topless": "false"}),
         ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
         ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"topless": "true"}),
         #("infinitylock", True, ["infinitylock"], "infinitylock", None, None, {}),
@@ -586,14 +596,17 @@ def generate_curved_radial():
     curved_radial_generate([(6,4,90,3,7,True,True), (6,4,45,3,3,True,True), (6,4,22.5,1,1,True,True), (6,4,11.25,0,0,True,True)], curved_connections(), "curved+radial", run_openscad_curved_radial, "bases-curved-radial.scad")
 
 def generate_curved_inverted():
-    curved_inverted_generate([(3,2,3), (5,4,3)], curved_connections(), "curved,inverted", run_openscad_curved_inverted, "bases-curved-inverted.scad")
-    curved_inverted_generate([(7,6,3)], curved_connections(), "curved,inverted", run_openscad_curved_inverted, "bases-curved-inverted.scad", large=True)
+    # Shipped curved,inverted and square dragonlock have no center bays on sides longer than one square (bead 6ub).
+    curved_inverted_generate([(3,2,3), (5,4,3)], curved_connections(magnet_supports="true"), "curved,inverted", run_openscad_curved_inverted, "bases-curved-inverted.scad", dragonlock_long_side_bays="false")
+    curved_inverted_generate([(7,6,3)], curved_connections(magnet_supports="true"), "curved,inverted", run_openscad_curved_inverted, "bases-curved-inverted.scad", large=True, dragonlock_long_side_bays="false")
 
 def generate_squares():
-    generate(coords(), connections(), "square", run_openscad, "bases-square.scad")
-    generate([(3,3)], connections(), "square", run_openscad, "bases-square.scad", flip=True, notch="true", notch_x=2, notch_y=2)
-    generate([(4,4)], connections(), "square", run_openscad, "bases-square.scad", flip=True, notch="true", notch_x=2, notch_y=2)
-    generate([(6,4),(6,6),(8,8)], connections(), "square,grid", run_openscad, "bases-square.scad", center="grid")
+    generate(coords(), connections(), "square", run_openscad, "bases-square.scad", dragonlock_long_side_bays="false")
+    generate([(3,3)], connections(), "square", run_openscad, "bases-square.scad", flip=True, notch="true", notch_x=2, notch_y=2, dragonlock_long_side_bays="false")
+    # The shipped 4x4+notch openlock (2023) alone was rendered with MAGNET_HOLE=6 without magnets; openlock's edge_width follows it (bead 6ub).
+    generate([(4,4)], [c for c in connections() if c[0] != "openlock"], "square", run_openscad, "bases-square.scad", flip=True, notch="true", notch_x=2, notch_y=2, dragonlock_long_side_bays="false")
+    generate([(4,4)], [c for c in connections() if c[0] == "openlock"], "square", run_openscad, "bases-square.scad", flip=True, notch="true", notch_x=2, notch_y=2, dragonlock_long_side_bays="false", no_magnet_hole=6)
+    generate([(6,4),(6,6),(8,8)], connections(), "square,grid", run_openscad, "bases-square.scad", center="grid", dragonlock_long_side_bays="false")
 
 def generate_square_s2w_wall():
     generate(minimal_coords(ones=False), wall_lock_connections(), "square+s2w+wall", run_openscad, "bases-square-wall.scad", wall_locks="true")

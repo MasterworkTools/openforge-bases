@@ -29,6 +29,8 @@ include <impl_curved.scad>
  
 module riser_curved(x,y,square_basis) {
     tmp_edge_width = MAGNET_HOLE >= 5.55 ? MAGNET_HOLE + 1 : 6.55;
+    // Shipped square risers cut lock connectors into the curved face: 3 at 2x2 and up, 1 at 1x1; non-square sizes have none.
+    arc_connectors = x != y ? 0 : x == 1 ? 1 : 3;
     edge_width = (PRIORITY == "lock" && (x == 1 || y == 1)) || LOCK == "triplex" || LOCK == "openlock" && MAGNETS == "none" || LOCK == "openlock_topless" && MAGNETS == "none" ? tmp_edge_width : square_basis/2;
 
     difference() {
@@ -38,7 +40,7 @@ module riser_curved(x,y,square_basis) {
         }
         if(LOCK != "none") {
             for ( i = [1 : z] ) {
-                translate([0,0,(i-1)/2*square_basis_number]) connector_negative_curved(x,y,square_basis,edge_width);
+                translate([0,0,(i-1)/2*square_basis_number]) connector_negative_curved(x,y,square_basis,edge_width,od_connectors=arc_connectors,curved_magnets=false);
             }
         } else {
             translate([-1,-1,-1]) cube([x*square_basis_number+2, y*square_basis_number+2, 7]);

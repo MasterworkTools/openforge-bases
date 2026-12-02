@@ -476,6 +476,10 @@ def curved_radial_generate(coords, connections, shape, fxn, scad, **kwargs):
                 fn = "plain#base+%s.%s" % (shapename, size)
                 _run(fn, connectors, "magnets", **kwargs)
 
+def magnet_only_priority(connectors):
+    # Shipped magnet-only hex corner and curved inverted files use PRIORITY="magnets" (match-shipped audit G5).
+    return "magnets" if connectors == ["magnetic"] else "lock"
+
 def curved_inverted_generate(coords, connections, shape, fxn, scad, large=False, **kwargs):
     def _run(fn, connectors, magnet_priority, **kwargs):
         kwargs['x'] = x
@@ -502,10 +506,10 @@ def curved_inverted_generate(coords, connections, shape, fxn, scad, large=False,
                     for l in ["a", "b", "c"]:
                         fn = "plain#base+%s,%s.%s" % (shapename, l, size)
                         kwargs['large'] = l
-                        _run(fn, connectors, "lock", **kwargs)
+                        _run(fn, connectors, magnet_only_priority(connectors), **kwargs)
                 else:
                     fn = "plain#base+%s.%s" % (shapename, size)
-                    _run(fn, connectors, "lock", **kwargs)
+                    _run(fn, connectors, magnet_only_priority(connectors), **kwargs)
 
 def hex_generate(sizes, connections, shape, fxn, scad, **kwargs):
     def _run(fn, connectors, magnet_priority, **kwargs):
@@ -558,7 +562,7 @@ def hex_corner_generate(angles, connections, shape, fxn, scad, **kwargs):
             if active:
                 path = make_folder("plain", shapename, dirname)
                 fn = "plain#base+%s.%s°" % (shapename, angle)
-                _run(fn, connectors, "lock", **kwargs)
+                _run(fn, connectors, magnet_only_priority(connectors), **kwargs)
                 if len(connectors) > 1:
                     _run(fn, connectors[::-1], "magnets", **kwargs)
 
@@ -579,7 +583,7 @@ def generate_curved_large():
 def generate_curved_radial():
     curved_radial_generate([(2,0,90,0,3,False,False), (4,0,90,0,3,False,True)], curved_connections(), "curved+radial", run_openscad_curved_radial, "bases-curved-radial.scad")
     curved_radial_generate([(4,2,90,3,3,False,True), (4,2,45,1,1,False,True), (4,2,22.5,0,0,False,True)], curved_connections(), "curved+radial", run_openscad_curved_radial, "bases-curved-radial.scad")
-    curved_radial_generate([(6,4,90,3,3,True,True), (6,4,45,3,3,True,True), (6,4,22.5,1,1,True,True), (6,4,11.25,0,0,True,True)], curved_connections(), "curved+radial", run_openscad_curved_radial, "bases-curved-radial.scad")
+    curved_radial_generate([(6,4,90,3,7,True,True), (6,4,45,3,3,True,True), (6,4,22.5,1,1,True,True), (6,4,11.25,0,0,True,True)], curved_connections(), "curved+radial", run_openscad_curved_radial, "bases-curved-radial.scad")
 
 def generate_curved_inverted():
     curved_inverted_generate([(3,2,3), (5,4,3)], curved_connections(), "curved,inverted", run_openscad_curved_inverted, "bases-curved-inverted.scad")

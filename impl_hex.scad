@@ -61,7 +61,8 @@ module connector_negative_hex(side,square_basis,edge_width) {
 module plain_hex(side,square_basis,edge_width) {
     difference() {
         plain_hex_positive(side,square_basis);
-        edge = LOCK == "dragonlock" ? square_basis/2 : edge_width;
+        // Triplex magnet pockets end at edge_width; leave 1mm of wall behind them, as plain_square_negative does.
+        edge = LOCK == "dragonlock" ? square_basis/2 : LOCK == "triplex" && (MAGNETS == "magnetic" || MAGNETS == "flex_magnetic") ? edge_width + 1 : edge_width;
         plain_hex_negative(side,square_basis,edge);
     }
 }

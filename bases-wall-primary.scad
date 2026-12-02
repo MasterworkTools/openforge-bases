@@ -50,7 +50,7 @@ module textured_wall(x,square_basis,edge_width) {
         fn = str(texture_file, ".blank.", size_file, ".stl");
         // import() of a missing file only warns and renders a bare base, so stop here instead.
         assert(len([for (m = missing_blanks) if (m == fn) m]) == 0,
-               str(TEXTURE, " has no ", SIZE, " blank (", fn, "); pick another size."));
+               str(TEXTURE, " isn't made in ", SIZE, " (no ", fn, "); pick another size."));
         import(fn, convexity=5);
     }
 }
@@ -120,7 +120,7 @@ texture_files = [
 ];
 texture_file = texture_files[keyLookup(texture_files, [TEXTURE])][1];
 
-// Texture/size combos the dropdowns offer but no *.blank.*.stl exists for (tests/run.py checks this list).
+// Texture/size combos the dropdowns offer that aren't made, so no *.blank.*.stl exists (tests/run.py checks this list).
 missing_blanks = [
     "facade.ground_level.blank.Q.stl",
     "facade.ground_level.door.blank.IA.stl",

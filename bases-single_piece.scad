@@ -38,14 +38,16 @@ max_span = 12.7;
 
 include <impl_square.scad>
 
-// OpenLOCK clip bays at the joints between squares only: the centre bays of a loose
-// openlock base are left solid.
+// OpenLOCK clip bays at the joints between squares, leaving the centre bays of a loose
+// openlock base solid. A side one square long has no joint, so its bay stays at the centre.
+function bay_positions(n) = n == 1 ? [0.5] : [for (i = [1 : n-1]) i];
+
 module openlock_joints_negative(x,y,square_basis) {
-    if (y > 1) for (i = [1 : y-1]) {
+    for (i = bay_positions(y)) {
         translate([0,square_basis*i,0]) joint_connector_negative(y, height=HEIGHT);
         translate([square_basis*x,square_basis*i,0]) rotate([0,0,180]) joint_connector_negative(y, height=HEIGHT);
     }
-    if (x > 1) for (i = [1 : x-1]) {
+    for (i = bay_positions(x)) {
         translate([square_basis*i,0,0]) rotate([0,0,90]) joint_connector_negative(x, height=HEIGHT);
         translate([square_basis*i,square_basis*y,0]) rotate([0,0,-90]) joint_connector_negative(x, height=HEIGHT);
     }

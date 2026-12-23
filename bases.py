@@ -655,6 +655,19 @@ def generate_square_risers():
 def generate_curved_risers():
     riser_generate(riser_coords(True), riser_connections(), "curved", run_openscad_risers, "risers_curved.scad")
 
+def run_openscad_single_piece(filename, scad, x, y, connection):
+    args = ["-o", filename, "-D", "x=%s" % x, "-D", "y=%s" % y, "-D", 'CONNECTION="%s"' % connection, scad]
+    print(filename)
+    print(args)
+    sh.openscad(*args)
+
+def generate_single_piece(fxn=run_openscad_single_piece):
+    # Bases fused under a wall-on-tile floor for one-piece prints: the guide's four connections, in its eight sizes.
+    for connection in ["openlock", "dragonlock", "magnetic+snap", "none"]:
+        path = make_folder("plain", "square+single_piece", connection)
+        for x, y in minimal_coords():
+            fxn("%s/plain#base+single_piece+square,hidden.%sx%s.%s.stl" % (path, x, y, connection), "bases-single_piece.scad", x, y, connection)
+
 def generate_bases(options, args):
     def _runme(names, fxn):
         if len(args) == 0:
@@ -678,6 +691,7 @@ def generate_bases(options, args):
     #_runme(["snap_twins", "hallway"], generate_hallway_snap)
     #_runme(["snap_twins", "phone_portal"], generate_phone_portal_snap)
     #_runme(["snap_twins", "curved.radial"], generate_curved_radial_snap)
+    #_runme(["single_piece"], generate_single_piece)
 
 def option_parser(usage):
 	parser = OptionParser(usage=usage)
@@ -703,6 +717,7 @@ def validate_args(args):
         "snap_twins",
         "hallway",
         "phone_portal",
+        "single_piece",
     ]
     for arg in args:
         if arg not in shapes:

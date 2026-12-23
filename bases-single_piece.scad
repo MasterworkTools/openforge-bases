@@ -1,0 +1,75 @@
+/*
+ * Single-piece base: fused under a floor tile and wall and printed as one STL.
+ * Unlike a loose base, the middle is bridged by the tile above it, so any
+ * point more than half an inch from solid gets a solid cube under it.
+ */
+
+/* [Base Tile Size] */
+// How many squares on the X axis
+x = 2; //[1,2,3,4,5,6,7,8]
+// How many squares on the Y axis
+y = 2; //[1,2,3,4,5,6,7,8]
+// How tall is the tile in mm on the Z axis
+HEIGHT = 6; // 6 is default
+
+/* [Connection] */
+// OpenLOCK: clip bays between squares only. Magnetic: snap magnets only.
+CONNECTION = "openlock"; // [openlock,dragonlock,magnetic+snap,none]
+// Size of hole for magnet. 6 works well for 5x3 disk magnets.
+MAGNET_HOLE = 6; //.01
+// Size of the insert slot for magnet. Measure your magnets with a caliper.
+MAGNET_HEIGHT = 2.6; //.01
+
+/* [Hidden] */
+SQUARE_BASIS = "inch";
+square_basis_number = 25.4;
+LOCK = CONNECTION == "openlock" || CONNECTION == "dragonlock" ? CONNECTION : "none";
+MAGNETS = CONNECTION == "magnetic+snap" ? "snap_magnetic" : "none";
+PRIORITY = MAGNETS == "none" ? "lock" : "magnets";
+// The floor tile closes the top of the bays, and the bays are bridged.
+TOPLESS = "false";
+SUPPORTS = "false";
+DUAL = "false";
+DRAGONLOCK_LONG_SIDE_BAYS = "false";
+NOTCH = "false";
+CENTER = "none";
+// Furthest any point of the open middle may be from solid.
+max_span = 12.7;
+
+include <impl_square.scad>
+
+// OpenLOCK clip bays at the joints between squares only: the centre bays of a loose
+// openlock base are left solid.
+module openlock_joints_negative(x,y,square_basis) {
+    if (y > 1) for (i = [1 : y-1]) {
+        translate([0,square_basis*i,0]) joint_connector_negative(y, height=HEIGHT);
+        translate([square_basis*x,square_basis*i,0]) rotate([0,0,180]) joint_connector_negative(y, height=HEIGHT);
+    }
+    if (x > 1) for (i = [1 : x-1]) {
+        translate([square_basis*i,0,0]) rotate([0,0,90]) joint_connector_negative(x, height=HEIGHT);
+        translate([square_basis*i,square_basis*y,0]) rotate([0,0,-90]) joint_connector_negative(x, height=HEIGHT);
+    }
+}
+
+module base_single_piece(x,y,square_basis) {
+    edge_width = square_basis/2;
+    // plain_square_negative opens edge_width+1 in from each side.
+    inner = [square_basis*x, square_basis*y] - 2*[1,1]*(edge_width+1);
+    cube_size = inner - 2*[1,1]*max_span;
+    difference() {
+        union() {
+            plain_square(x,y,square_basis,edge_width);
+            connector_positive_square(x,y,square_basis,edge_width);
+            if (cube_size[0] > 0 && cube_size[1] > 0) {
+                translate([(square_basis*x-cube_size[0])/2, (square_basis*y-cube_size[1])/2, 0]) cube([cube_size[0], cube_size[1], HEIGHT]);
+            }
+        }
+        if (LOCK == "openlock") {
+            openlock_joints_negative(x,y,square_basis);
+        } else {
+            connector_negative_square(x,y,square_basis,edge_width);
+        }
+    }
+}
+
+color("Grey") base_single_piece(x,y,square_basis_number);

@@ -24,7 +24,7 @@ for f in ["bases-square.scad", "bases-wall-primary.scad"]:
 # Triplex magnet pockets against the hex hollow (bead dkc).
 CASES["bases-hex.scad[LOCK=triplex]"] = ("bases-hex.scad", {"LOCK": "triplex"})
 # Single-piece bases: every connection at 4x4 (centre block), and openlock 2x1 (centre bays on the 1-long sides).
-for c in ["openlock", "dragonlock", "magnetic+snap", "none"]:
+for c in ["openlock", "dragonlock", "magnetic+snap"]:
     CASES[f"bases-single_piece.scad[CONNECTION={c},4x4]"] = ("bases-single_piece.scad", {"CONNECTION": c, "x": 4, "y": 4})
 CASES["bases-single_piece.scad[x=2,y=1]"] = ("bases-single_piece.scad", {"x": 2, "y": 1})
 # Every wall texture in the customizer dropdown, so each texture's A blank is imported.

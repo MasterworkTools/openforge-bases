@@ -290,19 +290,6 @@
   "manifold": true,
   "warnings": []
  },
- "bases-single_piece.scad[CONNECTION=none,4x4]": {
-  "volume": 43218.0,
-  "bbox": [
-   0.0,
-   0.0,
-   0.0,
-   101.6,
-   101.6,
-   6.01
-  ],
-  "manifold": true,
-  "warnings": []
- },
  "bases-single_piece.scad[CONNECTION=openlock,4x4]": {
   "volume": 35271.4,
   "bbox": [

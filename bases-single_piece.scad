@@ -14,7 +14,7 @@ HEIGHT = 6; // 6 is default
 
 /* [Connection] */
 // OpenLOCK: clip bays between squares only. Magnetic: snap magnets only.
-CONNECTION = "openlock"; // [openlock,dragonlock,magnetic+snap,none]
+CONNECTION = "openlock"; // [openlock,dragonlock,magnetic+snap]
 // Size of hole for magnet. 6 works well for 5x3 disk magnets.
 MAGNET_HOLE = 6; //.01
 // Size of the insert slot for magnet. Measure your magnets with a caliper.

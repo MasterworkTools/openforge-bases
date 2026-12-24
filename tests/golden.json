@@ -32,7 +32,7 @@
   ]
  },
  "bases-curved-radial.scad[MAGNETS=snap_magnetic]": {
-  "volume": 15400.4,
+  "volume": 15412.2,
   "bbox": [
    0.0,
    0.0,
@@ -65,7 +65,7 @@
   ]
  },
  "bases-curved.scad[MAGNETS=snap_magnetic]": {
-  "volume": 6305.8,
+  "volume": 6311.7,
   "bbox": [
    0.0,
    0.0,
@@ -99,7 +99,7 @@
   ]
  },
  "bases-diagonal.scad[MAGNETS=snap_magnetic]": {
-  "volume": 16519.1,
+  "volume": 16530.9,
   "bbox": [
    0.0,
    0.0,
@@ -133,7 +133,7 @@
   ]
  },
  "bases-hallway.scad[MAGNETS=snap_magnetic]": {
-  "volume": 12436.7,
+  "volume": 12448.6,
   "bbox": [
    0.0,
    0.0,
@@ -167,7 +167,7 @@
   ]
  },
  "bases-hex-corner.scad[MAGNETS=snap_magnetic]": {
-  "volume": 5232.4,
+  "volume": 5235.3,
   "bbox": [
    -25.4,
    0.0,
@@ -235,7 +235,7 @@
   ]
  },
  "bases-portal.scad[MAGNETS=snap_magnetic]": {
-  "volume": 21073.1,
+  "volume": 21090.9,
   "bbox": [
    0.0,
    0.0,
@@ -278,7 +278,7 @@
   "warnings": []
  },
  "bases-single_piece.scad[CONNECTION=magnetic+snap,4x4]": {
-  "volume": 40825.1,
+  "volume": 40848.9,
   "bbox": [
    0.0,
    0.0,
@@ -334,7 +334,7 @@
   ]
  },
  "bases-square-corner.scad[MAGNETS=snap_magnetic]": {
-  "volume": 4791.0,
+  "volume": 4796.9,
   "bbox": [
    0.0,
    0.0,
@@ -368,7 +368,7 @@
   ]
  },
  "bases-square-internal_corner.scad[MAGNETS=snap_magnetic]": {
-  "volume": 8251.5,
+  "volume": 8260.4,
   "bbox": [
    0.0,
    0.0,
@@ -402,7 +402,7 @@
   ]
  },
  "bases-square-wall.scad[MAGNETS=snap_magnetic]": {
-  "volume": 5649.2,
+  "volume": 5655.1,
   "bbox": [
    0.0,
    0.0,
@@ -470,7 +470,7 @@
   ]
  },
  "bases-square.scad[MAGNETS=snap_magnetic]": {
-  "volume": 8256.5,
+  "volume": 8268.4,
   "bbox": [
    0.0,
    0.0,
@@ -526,7 +526,7 @@
   "warnings": []
  },
  "bases-wall-primary.scad[MAGNETS=snap_magnetic]": {
-  "volume": 2884.4,
+  "volume": 2887.4,
   "bbox": [
    -25.4,
    -6.35,
@@ -740,7 +740,7 @@
   "warnings": []
  },
  "unit/lock_snap_magnetic.scad": {
-  "volume": 167.5,
+  "volume": 163.2,
   "bbox": [
    1.0,
    -3.0,

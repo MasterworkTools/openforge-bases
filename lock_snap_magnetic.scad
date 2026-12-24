@@ -16,13 +16,11 @@
 
 // Magnet Height
 // To determine the correct magnet height, use a pair of calipers to measure the
-// actual magnet's height. It is critical for the insert slot to be equal to the
-// magnet height or the magnet could fall out or be impossible to snap in. I
-// have found that most 5x3 magnets are actually 5x2.6, that slight inaccuracy
-// could lead to issues. The insert slot has a pilot hole (square really) that
-// is .5mm larger than the magnet height to help align the magnet before
-// snapping them in. Once they are in, they should be nearly impossible to
-// remove without cutting them out.
+// actual magnet's height. The insert slot is .2mm narrower than the magnet
+// height, with no pilot hole, so the plastic grips the magnet as it snaps in;
+// a slot equal to the magnet height let magnets slip out. I have found that
+// most 5x3 magnets are actually 5x2.6, which gives a 2.4 slot. Once they are
+// in, they should be nearly impossible to remove without cutting them out.
 module snap_magnetic_positive(magnet_hole=6, height=6) {
     if (magnet_hole > 0) {
         translate([0,-(magnet_hole+2)/2,0]) cube([magnet_hole+2,magnet_hole+2,height]);
@@ -77,14 +75,9 @@ module snap_magnetic_negative(magnet_hole=6, magnet_height=2.6, height=6) {
             }
 
 
-            // The insert hole should be exactly the same height as the magnet
-            // so it can not fall out once it is snapped in.
-            translate([0,-magnet_height/2,-bottom_pad]) cube([magnet_hole,magnet_height,(magnet_hole/2)+bottom_pad]);
-
-            // The pilot hole makes the center of the insert hole slightly
-            // larger to help guide the magnet into the chamber.
-            pilot_hole_pad = .5;
-            translate([(magnet_hole/2)-(magnet_height/2)-(pilot_hole_pad/2),-(magnet_height/2)-(pilot_hole_pad/2),-bottom_pad]) cube([magnet_height+pilot_hole_pad,magnet_height+pilot_hole_pad,(magnet_hole/2)+bottom_pad]);
+            // The insert slot is narrower than the magnet so it can not fall out once it is snapped in.
+            slot = magnet_height - .2;
+            translate([0,-slot/2,-bottom_pad]) cube([magnet_hole,slot,(magnet_hole/2)+bottom_pad]);
         }
     }
 }

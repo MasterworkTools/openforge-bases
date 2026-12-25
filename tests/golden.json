@@ -218,7 +218,7 @@
   ]
  },
  "bases-hex.scad[MAGNETS=snap_magnetic]": {
-  "volume": 6786.5,
+  "volume": 6796.5,
   "bbox": [
    0.0,
    0.0,

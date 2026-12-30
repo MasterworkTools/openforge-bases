@@ -662,10 +662,12 @@ def run_openscad_single_piece(filename, scad, x, y, connection):
     sh.openscad(*args)
 
 def generate_single_piece(fxn=run_openscad_single_piece):
-    # Bases fused under a wall-on-tile floor for one-piece prints: openlock, dragonlock and magnetic+snap, in the guide's eight sizes.
-    for connection in ["openlock", "dragonlock", "magnetic+snap"]:
+    # Bases fused under a wall-on-tile floor for one-piece prints: openlock, dragonlock, magnetic+snap and the two clip+snap pairs, in the guide's eight sizes.
+    for connection in ["openlock", "dragonlock", "magnetic+snap", "openlock,magnetic+snap", "dragonlock,magnetic+snap"]:
         path = make_folder("plain", "square+single_piece", connection)
         for x, y in minimal_coords():
+            if (x, y) == (1, 1) and "," in connection:
+                continue # one bay per side, so no room for both
             fxn("%s/plain#base+single_piece+square,hidden.%sx%s.%s.stl" % (path, x, y, connection), "bases-single_piece.scad", x, y, connection)
 
 def generate_bases(options, args):

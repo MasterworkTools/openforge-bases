@@ -13,8 +13,8 @@ y = 2; //[1,2,3,4,5,6,7,8]
 HEIGHT = 6; // 6 is default
 
 /* [Connection] */
-// OpenLOCK: clip bays between squares only. Magnetic: snap magnets only.
-CONNECTION = "openlock"; // [openlock,dragonlock,magnetic+snap]
+// Clips sit between squares, snap magnets at the centre of each square. Pairs need x or y above 1.
+CONNECTION = "openlock"; // [openlock,dragonlock,magnetic+snap,"openlock,magnetic+snap","dragonlock,magnetic+snap"]
 // Size of hole for magnet. 6 works well for 5x3 disk magnets.
 MAGNET_HOLE = 6; //.01
 // Size of the insert slot for magnet. Measure your magnets with a caliper.
@@ -23,9 +23,15 @@ MAGNET_HEIGHT = 2.6; //.01
 /* [Hidden] */
 SQUARE_BASIS = "inch";
 square_basis_number = 25.4;
-LOCK = CONNECTION == "openlock" || CONNECTION == "dragonlock" ? CONNECTION : "none";
-MAGNETS = CONNECTION == "magnetic+snap" ? "snap_magnetic" : "none";
-PRIORITY = MAGNETS == "none" ? "lock" : "magnets";
+PAIR = CONNECTION == "openlock,magnetic+snap" || CONNECTION == "dragonlock,magnetic+snap";
+LOCK = CONNECTION == "magnetic+snap" ? "none" : CONNECTION[0] == "o" ? "openlock" : "dragonlock";
+MAGNETS = CONNECTION == "magnetic+snap" || PAIR ? "snap_magnetic" : "none";
+// A side one square long has one bay. OpenLOCK pairs clip there, like the loose bases. A dragonlock bay
+// there would cut into the first magnet pocket on the long side, so dragonlock pairs put a magnet there.
+PRIORITY = MAGNETS == "none" || CONNECTION == "openlock,magnetic+snap" ? "lock" : "magnets";
+// With the magnet on the 1-long sides, dragonlock bays and snap pockets clear each other.
+DRAGONLOCK_SNAP = "true";
+assert(!PAIR || x > 1 || y > 1, "1x1 has one bay per side, so it can't hold both a clip and a magnet.");
 // The floor tile closes the top of the bays, and the bays are bridged.
 TOPLESS = "false";
 SUPPORTS = "false";
@@ -66,7 +72,7 @@ module base_single_piece(x,y,square_basis) {
                 translate([(square_basis*x-cube_size[0])/2, (square_basis*y-cube_size[1])/2, 0]) cube([cube_size[0], cube_size[1], HEIGHT]);
             }
         }
-        if (LOCK == "openlock") {
+        if (LOCK == "openlock" && MAGNETS == "none") {
             openlock_joints_negative(x,y,square_basis);
         } else {
             connector_negative_square(x,y,square_basis,edge_width);

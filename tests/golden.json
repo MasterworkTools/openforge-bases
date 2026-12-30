@@ -277,6 +277,32 @@
   "manifold": true,
   "warnings": []
  },
+ "bases-single_piece.scad[CONNECTION=dragonlock,magnetic+snap,2x1]": {
+  "volume": 5874.8,
+  "bbox": [
+   0.0,
+   0.0,
+   0.0,
+   50.8,
+   25.4,
+   6.01
+  ],
+  "manifold": true,
+  "warnings": []
+ },
+ "bases-single_piece.scad[CONNECTION=dragonlock,magnetic+snap,4x4]": {
+  "volume": 34945.0,
+  "bbox": [
+   0.0,
+   0.0,
+   0.0,
+   101.6,
+   101.6,
+   6.01
+  ],
+  "manifold": true,
+  "warnings": []
+ },
  "bases-single_piece.scad[CONNECTION=magnetic+snap,4x4]": {
   "volume": 40848.9,
   "bbox": [
@@ -292,6 +318,32 @@
  },
  "bases-single_piece.scad[CONNECTION=openlock,4x4]": {
   "volume": 35271.4,
+  "bbox": [
+   0.0,
+   0.0,
+   0.0,
+   101.6,
+   101.6,
+   6.01
+  ],
+  "manifold": true,
+  "warnings": []
+ },
+ "bases-single_piece.scad[CONNECTION=openlock,magnetic+snap,2x1]": {
+  "volume": 4506.0,
+  "bbox": [
+   0.0,
+   0.0,
+   0.0,
+   50.8,
+   25.4,
+   6.01
+  ],
+  "manifold": true,
+  "warnings": []
+ },
+ "bases-single_piece.scad[CONNECTION=openlock,magnetic+snap,4x4]": {
+  "volume": 32902.2,
   "bbox": [
    0.0,
    0.0,

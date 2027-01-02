@@ -340,16 +340,6 @@ def curved_connections(magnet_supports="false"):
         ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": "false", "topless": "true"}),
     ]
 
-def wall_lock_connections():
-    return [
-        # dirname, active, connectors, connector_setting, magnet_setting, options, kv 
-        ("openlock,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"magnetic": "flex"}, {"topless": "false"}),
-        ("openlock+unsupported,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "unsupported", "magnetic": "flex"}, {"supports": "false", "topless": "false"}),
-        ("openlock+topless,magnetic+flex", True, ["openlock", "magnetic"], "openlock", "flex_magnetic", {"openlock": "topless", "magnetic": "flex"}, {"supports": "false", "topless": "true"}),
-        #("infinitylock,magnetic+flex", True, ["infinitylock", "magnetic"], "infinitylock", "flex_magnetic", {"magnetic": "flex"}, {}),
-        ("dragonlock,magnetic+flex", True, ["dragonlock", "magnetic"], "dragonlock", "flex_magnetic", {"magnetic": "flex"}, {"supports": "false", "topless": "true"}),
-    ]
-
 def snap_connections():
     # openlock-only snap twins. Topless is LOCK=openlock + TOPLESS=true: that is what the shipped flex and snap files match.
     return [
@@ -440,8 +430,6 @@ def generate(coords, connections, shape, fxn, scad, flip=False, **call_kwargs):
                 size += "+%s" % kwargs['large']
             if 'notch' in kwargs:
                 size += "+notch"
-            if kwargs.get('wall_locks') == "true":
-                shapename += ",wall_locks"
             if kwargs.get('electronics') == "true":
                 shapename = "electronics+" + shapename
             print("%s/plain#base+%s.%s.%s" % (dirname, shapename, size, set_options(connectors, options)))
@@ -613,12 +601,10 @@ def generate_squares():
     generate([(6,4),(6,6),(8,8)], connections(), "square,grid", run_openscad, "bases-square.scad", center="grid", dragonlock_long_side_bays="false")
 
 def generate_square_s2w_wall():
-    generate(minimal_coords(ones=False), wall_lock_connections(), "square+s2w+wall", run_openscad, "bases-square-wall.scad", wall_locks="true")
     # bases-square-wall.scad defaults WALL_LOCKS to true; the shipped plain s2w walls are false (bead m69).
     generate(minimal_coords(ones=False), connections(), "square+s2w+wall", run_openscad, "bases-square-wall.scad", wall_locks="false")
 
 def generate_square_s2w_corner():
-    generate(minimal_coords(ones=False), wall_lock_connections(), "square+s2w+corner", run_openscad, "bases-square-corner.scad", wall_locks="true")
     generate(minimal_coords(ones=False), connections(), "square+s2w+corner", run_openscad, "bases-square-corner.scad")
 
 def generate_square_s2w_internal_corner():
